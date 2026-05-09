@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Palak 💖</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      overflow-x:hidden;
+      background:linear-gradient(135deg,#ffb6d9,#ffe7f5,#d9c2ff);
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:20px;
+    }
+
+    .container{
+      width:100%;
+      max-width:1300px;
+      background:rgba(255,255,255,0.75);
+      backdrop-filter:blur(10px);
+      border-radius:35px;
+      overflow:hidden;
+      box-shadow:0 20px 50px rgba(0,0,0,0.2);
+      position:relative;
+    }
+
+    .header{
+      background:linear-gradient(90deg,#ff4fa3,#9d4dff);
+      color:#fff;
+      text-align:center;
+      padding:60px 20px;
+      position:relative;
+    }
+
+    .header h1{
+      font-size:65px;
+      animation:pulse 2s infinite;
+    }
+
+    .header p{
+      margin-top:15px;
+      font-size:24px;
+    }
+
+    @keyframes pulse{
+      0%{transform:scale(1)}
+      50%{transform:scale(1.05)}
+      100%{transform:scale(1)}
+    }
+
+    .center-box{
+      padding:50px 20px;
+      text-align:center;
+    }
+
+    .step{
+      display:none;
+      animation:fadeIn 1s;
+    }
+
+    .step.active{
+      display:block;
+    }
+
+    @keyframes fadeIn{
+      from{opacity:0;transform:translateY(30px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+
+    .gift-box{
+      width:220px;
+      height:220px;
+      background:linear-gradient(135deg,#ff2d7a,#ff6ea8);
+      margin:40px auto;
+      border-radius:30px;
+      position:relative;
+      cursor:pointer;
+      transition:0.5s;
+      box-shadow:0 15px 40px rgba(0,0,0,0.25);
+    }
+
+    .gift-box:hover{
+      transform:scale(1.1) rotate(5deg);
+    }
+
+    .gift-box::before{
+      content:'';
+      position:absolute;
+      width:20px;
+      height:220px;
+      background:#ffd84d;
+      left:50%;
+      transform:translateX(-50%);
+    }
+
+    .gift-box::after{
+      content:'';
+      position:absolute;
+      width:220px;
+      height:20px;
+      background:#ffd84d;
+      top:50%;
+      transform:translateY(-50%);
+    }
+
+    .btn{
+      padding:18px 40px;
+      border:none;
+      border-radius:50px;
+      background:linear-gradient(90deg,#ff4fa3,#9d4dff);
+      color:#fff;
+      font-size:24px;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.5s;
+      box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    .btn:hover{
+      transform:scale(1.1);
+    }
+
+    .surprise{
+      display:none;
+      padding:50px 20px;
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .surprise.active{
+      display:block;
+      animation:fadeIn 1.5s;
+    }
+
+    .big-title{
+      font-size:80px;
+      color:#ff2d7a;
+      animation:pulse 2s infinite;
+    }
+
+    .message{
+      max-width:900px;
+      margin:25px auto;
+      font-size:28px;
+      line-height:1.7;
+      color:#444;
+    }
+
+    .gallery{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:25px;
+      margin-top:50px;
+    }
+
+    .gallery img,
+    .videos video{
+      width:100%;
+      border-radius:25px;
+      object-fit:cover;
+      box-shadow:0 10px 30px rgba(0,0,0,0.25);
+      transition:0.5s;
+    }
+
+    .gallery img:hover,
+    .videos video:hover{
+      transform:scale(1.05);
+    }
+
+    .gallery img{
+      height:500px;
+    }
+
+    .videos{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:25px;
+      margin-top:50px;
+    }
+
+    .wow{
+      margin-top:60px;
+      font-size:65px;
+      color:#fff;
+      background:linear-gradient(90deg,#ff2d7a,#9d4dff);
+      padding:25px;
+      border-radius:30px;
+      animation:pulse 2s infinite;
+      display:inline-block;
+    }
+
+    .footer{
+      margin-top:60px;
+      font-size:32px;
+      color:#333;
+      font-weight:bold;
+    }
+
+    .floating{
+      position:fixed;
+      font-size:35px;
+      animation:float 10s linear infinite;
+      opacity:0.8;
+    }
+
+    @keyframes float{
+      from{
+        transform:translateY(100vh) rotate(0deg);
+      }
+      to{
+        transform:translateY(-120vh) rotate(360deg);
+      }
+    }
+
+    @media(max-width:768px){
+      .header h1{
+        font-size:42px;
+      }
+
+      .big-title{
+        font-size:48px;
+      }
+
+      .message{
+        font-size:20px;
+      }
+
+      .wow{
+        font-size:40px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Hearts -->
+  <script>
+    for(let i=0;i<30;i++){
+      const heart=document.createElement('div');
+      heart.classList.add('floating');
+      heart.innerHTML=i%2==0?'💖':'✨';
+      heart.style.left=Math.random()*100+'%';
+      heart.style.animationDuration=(5+Math.random()*10)+'s';
+      document.body.appendChild(heart);
+    }
+  </script>
+
+  <div class="container">
+
+    <div class="header">
+      <h1>Happy Birthday Palak 🎂</h1>
+      <p>A Magical Surprise For My Lovely Sister 💖</p>
+    </div>
+
+    <!-- Birthday Music -->
+    <audio id="music" loop>
+      <source src="music.mp3" type="audio/mp3">
+    </audio>
+
+    <div class="center-box">
+
+      <!-- Step 1 -->
+      <div class="step active" id="step1">
+        <h2 style="font-size:45px;color:#ff2d7a;">🎁 Step 1 🎁</h2>
+        <p style="margin-top:20px;font-size:24px;color:#555;">
+          Tap The Magical Gift Box ✨
+        </p>
+
+        <div class="gift-box" onclick="nextStep(2)"></div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="step" id="step2">
+        <h2 style="font-size:45px;color:#9d4dff;">💖 Step 2 💖</h2>
+        <p style="margin-top:20px;font-size:24px;color:#555;">
+          Ready For Secret Birthday Surprise?
+        </p>
+
+        <br><br>
+
+        <button class="btn" onclick="nextStep(3)">
+          Open Secret Surprise 🎉
+        </button>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="step" id="step3">
+        <h2 style="font-size:45px;color:#ff9f1c;">🚀 Final Step 🚀</h2>
+        <p style="margin-top:20px;font-size:24px;color:#555;">
+          Click Below For WOWWWW Moment 😍
+        </p>
+
+        <br><br>
+
+        <button class="btn" onclick="showSurprise()">
+          Launch Birthday Magic 💝
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Final Surprise -->
+    <div class="surprise" id="surprise">
+
+      <h2 class="big-title">PALAK 💖</h2>
+
+      <div class="message">
+        You are the most precious gift in our life 🌸<br>
+        Your smile makes every moment beautiful ✨<br><br>
+        May your birthday be filled with happiness, love,
+        success and endless magical memories 🎂💖
+      </div>
+
+      <!-- Photos -->
+      <div class="gallery">
+        <img src="photo1.jpg">
+        <img src="photo2.jpg">
+        <img src="photo3.jpg">
+      </div>
+
+      <!-- Videos -->
+      <div class="videos">
+        <video controls autoplay muted loop>
+          <source src="video1.mp4" type="video/mp4">
+        </video>
+
+        <video controls autoplay muted loop>
+          <source src="video2.mp4" type="video/mp4">
+        </video>
+      </div>
+
+      <div class="wow">
+        🎉 WOWWWWWWWW 🎉<br>
+        Best Sister In The World 💖
+      </div>
+
+      <div class="footer">
+        Made With Endless Love ❤️<br>
+        Your Brother Created This Special Surprise ✨
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+    function nextStep(step){
+      document.querySelectorAll('.step').forEach(el=>{
+        el.classList.remove('active');
+      })
+
+      document.getElementById('step'+step).classList.add('active');
+    }
+
+    function showSurprise(){
+      document.querySelector('.center-box').style.display='none';
+      document.getElementById('surprise').classList.add('active');
+
+      document.getElementById('music').play();
+
+      // Confetti
+      for(let i=0;i<150;i++){
+        const conf=document.createElement('div');
+        conf.innerHTML='🎉';
+        conf.style.position='fixed';
+        conf.style.left=Math.random()*100+'%';
+        conf.style.top='-50px';
+        conf.style.fontSize='35px';
+        conf.style.zIndex='999';
+        conf.style.animation=`fall ${3+Math.random()*5}s linear forwards`;
+        document.body.appendChild(conf);
+      }
+    }
+
+    const style=document.createElement('style');
+    style.innerHTML=`
+      @keyframes fall{
+        to{
+          transform:translateY(120vh) rotate(720deg);
+          opacity:0;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+  </script>
+
+</body>
+</html>
